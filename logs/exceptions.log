@@ -1,0 +1,286 @@
+{
+  error: Error: BullMQ: Your redis options maxRetriesPerRequest must be null.
+      at RedisConnection.checkBlockingOptions (/home/xenos-mh/backdev/hackathon/AAOV/node_modules/bullmq/src/classes/redis-connection.ts:143:15)
+      at new RedisConnection (/home/xenos-mh/backdev/hackathon/AAOV/node_modules/bullmq/src/classes/redis-connection.ts:113:12)
+      at new Worker (/home/xenos-mh/backdev/hackathon/AAOV/node_modules/bullmq/src/classes/worker.ts:340:31)
+      at Object.<anonymous> (/home/xenos-mh/backdev/hackathon/AAOV/src/workers/analysis.worker.ts:15:28)
+      at Module.<anonymous> (node:internal/modules/cjs/loader:1730:14)
+      at Module._compile (/home/xenos-mh/backdev/hackathon/AAOV/node_modules/source-map-support/source-map-support.js:568:25)
+      at Module.m._compile (/tmp/ts-node-dev-hook-3133253948249779.js:69:33)
+      at node:internal/modules/cjs/loader:1895:10
+      at require.extensions..jsx.require.extensions..js (/tmp/ts-node-dev-hook-3133253948249779.js:114:20)
+      at require.extensions.<computed> (/tmp/ts-node-dev-hook-3133253948249779.js:71:20),
+  level: 'error',
+  message: '\tuncaughtException: BullMQ: Your redis options maxRetriesPerRequest must be null.\n' +
+    'Error: BullMQ: Your redis options maxRetriesPerRequest must be null.\n' +
+    '    at RedisConnection.checkBlockingOptions (/home/xenos-mh/backdev/hackathon/AAOV/node_modules/bullmq/src/classes/redis-connection.ts:143:15)\n' +
+    '    at new RedisConnection (/home/xenos-mh/backdev/hackathon/AAOV/node_modules/bullmq/src/classes/redis-connection.ts:113:12)\n' +
+    '    at new Worker (/home/xenos-mh/backdev/hackathon/AAOV/node_modules/bullmq/src/classes/worker.ts:340:31)\n' +
+    '    at Object.<anonymous> (/home/xenos-mh/backdev/hackathon/AAOV/src/workers/analysis.worker.ts:15:28)\n' +
+    '    at Module.<anonymous> (node:internal/modules/cjs/loader:1730:14)\n' +
+    '    at Module._compile (/home/xenos-mh/backdev/hackathon/AAOV/node_modules/source-map-support/source-map-support.js:568:25)\n' +
+    '    at Module.m._compile (/tmp/ts-node-dev-hook-3133253948249779.js:69:33)\n' +
+    '    at node:internal/modules/cjs/loader:1895:10\n' +
+    '    at require.extensions..jsx.require.extensions..js (/tmp/ts-node-dev-hook-3133253948249779.js:114:20)\n' +
+    '    at require.extensions.<computed> (/tmp/ts-node-dev-hook-3133253948249779.js:71:20)',
+  stack: 'Error: BullMQ: Your redis options maxRetriesPerRequest must be null.\n' +
+    '    at RedisConnection.checkBlockingOptions (/home/xenos-mh/backdev/hackathon/AAOV/node_modules/bullmq/src/classes/redis-connection.ts:143:15)\n' +
+    '    at new RedisConnection (/home/xenos-mh/backdev/hackathon/AAOV/node_modules/bullmq/src/classes/redis-connection.ts:113:12)\n' +
+    '    at new Worker (/home/xenos-mh/backdev/hackathon/AAOV/node_modules/bullmq/src/classes/worker.ts:340:31)\n' +
+    '    at Object.<anonymous> (/home/xenos-mh/backdev/hackathon/AAOV/src/workers/analysis.worker.ts:15:28)\n' +
+    '    at Module.<anonymous> (node:internal/modules/cjs/loader:1730:14)\n' +
+    '    at Module._compile (/home/xenos-mh/backdev/hackathon/AAOV/node_modules/source-map-support/source-map-support.js:568:25)\n' +
+    '    at Module.m._compile (/tmp/ts-node-dev-hook-3133253948249779.js:69:33)\n' +
+    '    at node:internal/modules/cjs/loader:1895:10\n' +
+    '    at require.extensions..jsx.require.extensions..js (/tmp/ts-node-dev-hook-3133253948249779.js:114:20)\n' +
+    '    at require.extensions.<computed> (/tmp/ts-node-dev-hook-3133253948249779.js:71:20)',
+  exception: true,
+  date: 'Tue Dec 09 2025 23:00:35 GMT+0100 (heure normale d’Afrique de l’Ouest)',
+  process: {
+    pid: 137067,
+    uid: 1000,
+    gid: 1000,
+    cwd: '/home/xenos-mh/backdev/hackathon/AAOV',
+    execPath: '/home/xenos-mh/.nvm/versions/node/v22.17.1/bin/node',
+    version: 'v22.17.1',
+    argv: [
+      '/home/xenos-mh/.nvm/versions/node/v22.17.1/bin/node',
+      './src/workers/start-worker.ts'
+    ],
+    memoryUsage: {
+      rss: 86999040,
+      heapTotal: 33644544,
+      heapUsed: 19538344,
+      external: 3452734,
+      arrayBuffers: 120616
+    }
+  },
+  os: { loadavg: [ 6.77, 5.55, 4.62 ], uptime: 15668.5 },
+  trace: [
+    {
+      column: 15,
+      file: '/home/xenos-mh/backdev/hackathon/AAOV/node_modules/bullmq/src/classes/redis-connection.ts',
+      function: 'RedisConnection.checkBlockingOptions',
+      line: 143,
+      method: 'checkBlockingOptions',
+      native: false
+    },
+    {
+      column: 12,
+      file: '/home/xenos-mh/backdev/hackathon/AAOV/node_modules/bullmq/src/classes/redis-connection.ts',
+      function: 'new RedisConnection',
+      line: 113,
+      method: null,
+      native: false
+    },
+    {
+      column: 31,
+      file: '/home/xenos-mh/backdev/hackathon/AAOV/node_modules/bullmq/src/classes/worker.ts',
+      function: 'new Worker',
+      line: 340,
+      method: null,
+      native: false
+    },
+    {
+      column: 28,
+      file: '/home/xenos-mh/backdev/hackathon/AAOV/src/workers/analysis.worker.ts',
+      function: null,
+      line: 15,
+      method: null,
+      native: false
+    },
+    {
+      column: 14,
+      file: 'node:internal/modules/cjs/loader',
+      function: null,
+      line: 1730,
+      method: null,
+      native: false
+    },
+    {
+      column: 25,
+      file: '/home/xenos-mh/backdev/hackathon/AAOV/node_modules/source-map-support/source-map-support.js',
+      function: 'Module._compile',
+      line: 568,
+      method: '_compile',
+      native: false
+    },
+    {
+      column: 33,
+      file: '/tmp/ts-node-dev-hook-3133253948249779.js',
+      function: 'Module.m._compile',
+      line: 69,
+      method: '_compile',
+      native: false
+    },
+    {
+      column: 10,
+      file: 'node:internal/modules/cjs/loader',
+      function: null,
+      line: 1895,
+      method: null,
+      native: false
+    },
+    {
+      column: 20,
+      file: '/tmp/ts-node-dev-hook-3133253948249779.js',
+      function: 'require.extensions..jsx.require.extensions..js',
+      line: 114,
+      method: '.js',
+      native: false
+    },
+    {
+      column: 20,
+      file: '/tmp/ts-node-dev-hook-3133253948249779.js',
+      function: 'require.extensions.<computed>',
+      line: 71,
+      method: '<computed>',
+      native: false
+    }
+  ],
+  service: 'user-service',
+  timestamp: '2025-12-09 23:00:35'
+}
+{
+  error: Error: BullMQ: Your redis options maxRetriesPerRequest must be null.
+      at RedisConnection.checkBlockingOptions (/home/xenos-mh/backdev/hackathon/AAOV/node_modules/bullmq/src/classes/redis-connection.ts:143:15)
+      at new RedisConnection (/home/xenos-mh/backdev/hackathon/AAOV/node_modules/bullmq/src/classes/redis-connection.ts:113:12)
+      at new Worker (/home/xenos-mh/backdev/hackathon/AAOV/node_modules/bullmq/src/classes/worker.ts:340:31)
+      at Object.<anonymous> (/home/xenos-mh/backdev/hackathon/AAOV/src/workers/analysis.worker.ts:15:28)
+      at Module.<anonymous> (node:internal/modules/cjs/loader:1730:14)
+      at Module._compile (/home/xenos-mh/backdev/hackathon/AAOV/node_modules/source-map-support/source-map-support.js:568:25)
+      at Module.m._compile (/tmp/ts-node-dev-hook-04558150702309183.js:69:33)
+      at node:internal/modules/cjs/loader:1895:10
+      at require.extensions..jsx.require.extensions..js (/tmp/ts-node-dev-hook-04558150702309183.js:114:20)
+      at require.extensions.<computed> (/tmp/ts-node-dev-hook-04558150702309183.js:71:20),
+  level: 'error',
+  message: '\tuncaughtException: BullMQ: Your redis options maxRetriesPerRequest must be null.\n' +
+    'Error: BullMQ: Your redis options maxRetriesPerRequest must be null.\n' +
+    '    at RedisConnection.checkBlockingOptions (/home/xenos-mh/backdev/hackathon/AAOV/node_modules/bullmq/src/classes/redis-connection.ts:143:15)\n' +
+    '    at new RedisConnection (/home/xenos-mh/backdev/hackathon/AAOV/node_modules/bullmq/src/classes/redis-connection.ts:113:12)\n' +
+    '    at new Worker (/home/xenos-mh/backdev/hackathon/AAOV/node_modules/bullmq/src/classes/worker.ts:340:31)\n' +
+    '    at Object.<anonymous> (/home/xenos-mh/backdev/hackathon/AAOV/src/workers/analysis.worker.ts:15:28)\n' +
+    '    at Module.<anonymous> (node:internal/modules/cjs/loader:1730:14)\n' +
+    '    at Module._compile (/home/xenos-mh/backdev/hackathon/AAOV/node_modules/source-map-support/source-map-support.js:568:25)\n' +
+    '    at Module.m._compile (/tmp/ts-node-dev-hook-04558150702309183.js:69:33)\n' +
+    '    at node:internal/modules/cjs/loader:1895:10\n' +
+    '    at require.extensions..jsx.require.extensions..js (/tmp/ts-node-dev-hook-04558150702309183.js:114:20)\n' +
+    '    at require.extensions.<computed> (/tmp/ts-node-dev-hook-04558150702309183.js:71:20)',
+  stack: 'Error: BullMQ: Your redis options maxRetriesPerRequest must be null.\n' +
+    '    at RedisConnection.checkBlockingOptions (/home/xenos-mh/backdev/hackathon/AAOV/node_modules/bullmq/src/classes/redis-connection.ts:143:15)\n' +
+    '    at new RedisConnection (/home/xenos-mh/backdev/hackathon/AAOV/node_modules/bullmq/src/classes/redis-connection.ts:113:12)\n' +
+    '    at new Worker (/home/xenos-mh/backdev/hackathon/AAOV/node_modules/bullmq/src/classes/worker.ts:340:31)\n' +
+    '    at Object.<anonymous> (/home/xenos-mh/backdev/hackathon/AAOV/src/workers/analysis.worker.ts:15:28)\n' +
+    '    at Module.<anonymous> (node:internal/modules/cjs/loader:1730:14)\n' +
+    '    at Module._compile (/home/xenos-mh/backdev/hackathon/AAOV/node_modules/source-map-support/source-map-support.js:568:25)\n' +
+    '    at Module.m._compile (/tmp/ts-node-dev-hook-04558150702309183.js:69:33)\n' +
+    '    at node:internal/modules/cjs/loader:1895:10\n' +
+    '    at require.extensions..jsx.require.extensions..js (/tmp/ts-node-dev-hook-04558150702309183.js:114:20)\n' +
+    '    at require.extensions.<computed> (/tmp/ts-node-dev-hook-04558150702309183.js:71:20)',
+  exception: true,
+  date: 'Tue Dec 09 2025 23:01:24 GMT+0100 (heure normale d’Afrique de l’Ouest)',
+  process: {
+    pid: 137846,
+    uid: 1000,
+    gid: 1000,
+    cwd: '/home/xenos-mh/backdev/hackathon/AAOV',
+    execPath: '/home/xenos-mh/.nvm/versions/node/v22.17.1/bin/node',
+    version: 'v22.17.1',
+    argv: [
+      '/home/xenos-mh/.nvm/versions/node/v22.17.1/bin/node',
+      './src/workers/start-worker.ts'
+    ],
+    memoryUsage: {
+      rss: 87199744,
+      heapTotal: 33644544,
+      heapUsed: 19794048,
+      external: 3452734,
+      arrayBuffers: 120616
+    }
+  },
+  os: { loadavg: [ 5.14, 5.26, 4.57 ], uptime: 15717.88 },
+  trace: [
+    {
+      column: 15,
+      file: '/home/xenos-mh/backdev/hackathon/AAOV/node_modules/bullmq/src/classes/redis-connection.ts',
+      function: 'RedisConnection.checkBlockingOptions',
+      line: 143,
+      method: 'checkBlockingOptions',
+      native: false
+    },
+    {
+      column: 12,
+      file: '/home/xenos-mh/backdev/hackathon/AAOV/node_modules/bullmq/src/classes/redis-connection.ts',
+      function: 'new RedisConnection',
+      line: 113,
+      method: null,
+      native: false
+    },
+    {
+      column: 31,
+      file: '/home/xenos-mh/backdev/hackathon/AAOV/node_modules/bullmq/src/classes/worker.ts',
+      function: 'new Worker',
+      line: 340,
+      method: null,
+      native: false
+    },
+    {
+      column: 28,
+      file: '/home/xenos-mh/backdev/hackathon/AAOV/src/workers/analysis.worker.ts',
+      function: null,
+      line: 15,
+      method: null,
+      native: false
+    },
+    {
+      column: 14,
+      file: 'node:internal/modules/cjs/loader',
+      function: null,
+      line: 1730,
+      method: null,
+      native: false
+    },
+    {
+      column: 25,
+      file: '/home/xenos-mh/backdev/hackathon/AAOV/node_modules/source-map-support/source-map-support.js',
+      function: 'Module._compile',
+      line: 568,
+      method: '_compile',
+      native: false
+    },
+    {
+      column: 33,
+      file: '/tmp/ts-node-dev-hook-04558150702309183.js',
+      function: 'Module.m._compile',
+      line: 69,
+      method: '_compile',
+      native: false
+    },
+    {
+      column: 10,
+      file: 'node:internal/modules/cjs/loader',
+      function: null,
+      line: 1895,
+      method: null,
+      native: false
+    },
+    {
+      column: 20,
+      file: '/tmp/ts-node-dev-hook-04558150702309183.js',
+      function: 'require.extensions..jsx.require.extensions..js',
+      line: 114,
+      method: '.js',
+      native: false
+    },
+    {
+      column: 20,
+      file: '/tmp/ts-node-dev-hook-04558150702309183.js',
+      function: 'require.extensions.<computed>',
+      line: 71,
+      method: '<computed>',
+      native: false
+    }
+  ],
+  service: 'user-service',
+  timestamp: '2025-12-09 23:01:24'
+}

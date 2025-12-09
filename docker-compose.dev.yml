@@ -1,0 +1,85 @@
+version: "3.8"
+
+services:
+  # Redis pour la queue
+  redis:
+    image: redis:7-alpine
+    ports:
+      - "6379:6379"
+    volumes:
+      - redis_data:/data
+    command: redis-server --appendonly yes
+    healthcheck:
+      test: ["CMD", "redis-cli", "ping"]
+      interval: 30s
+      timeout: 10s
+      retries: 3
+
+  # Service Detoxify (Python)
+  detoxify:
+    build: ./detoxify-service
+    ports:
+      - "8000:8000"
+    environment:
+      - API_KEY=dev-secret-api-key-change-in-production
+      - REDIS_URL=redis://redis:6379
+    volumes:
+      - ./detoxify-service:/app
+    depends_on:
+      redis:
+        condition: service_healthy
+    healthcheck:
+      test: ["CMD", "curl", "-f", "http://localhost:8000/health"]
+      interval: 30s
+      timeout: 10s
+      retries: 3
+      start_period: 40s
+
+  # Application principale (optionnel - pour développement)
+  app:
+    build: .
+    ports:
+      - "3000:3000"
+    environment:
+      - NODE_ENV=development
+      - DATABASE_URL=mongodb://localhost:27017/aaov_dev
+      - REDIS_URL=redis://redis:6379
+      - DETOXIFY_URL=http://detoxify:8000
+      - DETOXIFY_API_KEY=dev-secret-api-key-change-in-production
+      - BULL_PREFIX=aaov_dev
+    volumes:
+      - .:/app
+      - /app/node_modules
+    depends_on:
+      redis:
+        condition: service_healthy
+      detoxify:
+        condition: service_healthy
+    command: ["bun", "run", "dev"]
+
+  # Worker d'analyse
+  worker:
+    build: .
+    environment:
+      - NODE_ENV=development
+      - DATABASE_URL=mongodb://localhost:27017/aaov_dev
+      - REDIS_URL=redis://redis:6379
+      - DETOXIFY_URL=http://detoxify:8000
+      - DETOXIFY_API_KEY=dev-secret-api-key-change-in-production
+      - BULL_PREFIX=aaov_dev
+    volumes:
+      - .:/app
+      - /app/node_modules
+    depends_on:
+      redis:
+        condition: service_healthy
+      detoxify:
+        condition: service_healthy
+    command: ["bun", "run", "worker"]
+
+volumes:
+  redis_data:
+
+networks:
+  default:
+    name: aaoV_network
