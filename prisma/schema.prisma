@@ -1,0 +1,194 @@
+// This is your Prisma schema file,
+// learn more about it in the docs: https://pris.ly/d/prisma-schema
+
+// Looking for ways to speed up your queries, or scale easily with your serverless or edge functions?
+// Try Prisma Accelerate: https://pris.ly/cli/accelerate-init
+
+generator client {
+  provider = "prisma-client-js"
+}
+
+datasource db {
+  provider = "mongodb"
+  url      = env("DATABASE_URL")
+}
+
+// Modèle User (anonyme)
+model User {
+  id                  String      @id @default(auto()) @map("_id") @db.ObjectId
+  sessionId           String      @unique // ID de session unique
+  pseudo              String? // pseudo choisi par l'utilisateur
+  age                 Int? // âge de l'utilisateur
+  gender              Gender? // genre de l'utilisateur
+  location            String? // localisation (ville/pays)
+  languages           String[] // fr, en, pidgin, fulfulde, etc.
+  onboardingCompleted Boolean     @default(false)
+  threatModel         ThreatModel @default(DEFAULT)
+
+  consent       Consent?
+  connectedApps ConnectedApps?
+
+  incidents       Incident[]
+  evidence        Evidence[]
+  supportSessions SupportSession[]
+  communityPosts  CommunityPost[]
+  feedback        Feedback[]
+
+  createdAt DateTime @default(now())
+  updatedAt DateTime @updatedAt
+}
+
+// Modèle Incident
+model Incident {
+  id     String @id @default(auto()) @map("_id") @db.ObjectId
+  userId String @db.ObjectId
+  user   User   @relation(fields: [userId], references: [id])
+
+  source Source // WHATSAPP, FACEBOOK, X, LOCAL
+  type   MediaType // TEXT, IMAGE, VIDEO, AUDIO
+
+  content  String?
+  mediaUrl String?
+
+  severity Int? // min: 0, max: 100
+  tags     String[]
+
+  detectedModels DetectedModel[]
+
+  status IncidentStatus @default(PENDING)
+
+  evidence Evidence[]
+  feedback Feedback[]
+
+  createdAt DateTime @default(now())
+}
+
+// Modèle Evidence
+model Evidence {
+  id         String   @id @default(auto()) @map("_id") @db.ObjectId
+  incidentId String   @db.ObjectId
+  incident   Incident @relation(fields: [incidentId], references: [id])
+  userId     String   @db.ObjectId
+  user       User     @relation(fields: [userId], references: [id])
+
+  hash         String
+  blockchainTx String?
+  pdfUrl       String?
+
+  metadata EvidenceMetadata?
+
+  createdAt DateTime @default(now())
+}
+
+// Modèle SupportSession
+model SupportSession {
+  id     String  @id @default(auto()) @map("_id") @db.ObjectId
+  userId String? @db.ObjectId
+  user   User?   @relation(fields: [userId], references: [id])
+
+  messages Message[]
+
+  anxietyLevelBefore Int?
+  anxietyLevelAfter  Int?
+
+  createdAt DateTime @default(now())
+}
+
+// Modèle CommunityPost
+model CommunityPost {
+  id     String  @id @default(auto()) @map("_id") @db.ObjectId
+  userId String? @db.ObjectId
+  user   User?   @relation(fields: [userId], references: [id])
+
+  content String
+  tags    String[]
+
+  upvotes Int @default(0)
+
+  createdAt DateTime @default(now())
+}
+
+// Modèle Feedback
+model Feedback {
+  id         String    @id @default(auto()) @map("_id") @db.ObjectId
+  userId     String?   @db.ObjectId
+  user       User?     @relation(fields: [userId], references: [id])
+  incidentId String?   @db.ObjectId
+  incident   Incident? @relation(fields: [incidentId], references: [id])
+
+  rating  Int?
+  comment String?
+
+  createdAt DateTime @default(now())
+}
+
+// Types imbriqués et enums
+type Consent {
+  scanText           Boolean
+  scanImages         Boolean
+  scanAudio          Boolean
+  shareAnonymousData Boolean
+}
+
+type ConnectedApps {
+  whatsapp Boolean @default(false)
+  facebook Boolean @default(false)
+  x        Boolean @default(false)
+}
+
+type DetectedModel {
+  model String
+  score Float
+}
+
+type Message {
+  role      MessageRole
+  content   String
+  timestamp DateTime
+}
+
+type EvidenceMetadata {
+  timestamp DateTime
+  ip        String
+  platform  String
+}
+
+enum ThreatModel {
+  DEFAULT
+  ACTIVIST
+  TEEN_GIRL
+  PUBLIC_FIGURE
+}
+
+enum Source {
+  WHATSAPP
+  FACEBOOK
+  X
+  LOCAL
+}
+
+enum MediaType {
+  TEXT
+  IMAGE
+  VIDEO
+  AUDIO
+}
+
+enum IncidentStatus {
+  PENDING
+  REVIEWED
+  IGNORED
+  REPORTED
+}
+
+enum MessageRole {
+  USER
+  BOT
+}
+
+enum Gender {
+  MALE
+  FEMALE
+  OTHER
+  PREFER_NOT_TO_SAY
+}

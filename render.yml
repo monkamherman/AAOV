@@ -1,0 +1,23 @@
+services:
+  - type: web
+    name: ooav
+    env: node
+    plan: free
+    buildCommand: cd server && npm install --legacy-peer-deps && npx prisma generate
+    startCommand: cd server && npx ts-node src/app.ts
+    healthCheckPath: /health
+    envVars:
+      - key: PORT
+        value: 10000
+      - key: NODE_ENV
+        value: production
+      - key: DATABASE_URL
+        value: "mongodb+srv://cesaristos5:D5NfqTbJGXpybjqL@k2ngrouptest.8xgdo.mongodb.net/test2?retryWrites=true&w=majority&appName=k2ngrouptest"
+      - key: ALLOWED_ORIGINS
+        value: "https://ooav.onrender.com"
+      - key: JWT_SECRET
+        generateValue: true
+      - key: JWT_EXPIRES_IN
+        value: 1d
+      - key: APP_URL
+        value: https://ooav.onrender.com
